@@ -103,8 +103,6 @@
   .ghost { background: none; border: 0; color: var(--muted); font-size: 14px; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
 
   .msg { min-height: 1.5em; font-weight: 600; font-size: 15px; color: var(--candy-2); }
-  .hint { border-left: 3px solid var(--mint); padding: 4px 0 4px 12px; display: flex; flex-direction: column; gap: 4px; }
-  .hint b { color: var(--mint); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
   .yay { text-align: center; font-family: var(--display); font-weight: 800; font-size: 26px; }
 
@@ -150,18 +148,14 @@
 /* ====== ТЕКСТИ: редагуй тут ====== */
 const STEPS = [
   { code: "06", place: "Пральна машина",
-    text: "Він крутиться більше, ніж ти перед виходом з дому. Зазирни йому в пащу.",
-    hint: "Живе у ванній. Любить крутитися." },
+    text: "Він крутиться більше, ніж ти перед виходом з дому. Зазирни йому в пащу." },
   { code: "12", place: "Шафа з посудом",
-    text: "На кухні живе той, до кого ти не дотягуєшся, а він до тебе завжди відчинений.",
-    hint: "Там живуть тарілки. Дивись на дверцята зсередини." },
+    text: "На кухні живе той, до кого ти не дотягуєшся, а він до тебе завжди відчинений." },
   { code: "26", place: "Телевізор",
-    text: "Ти щовечора дивишся йому в обличчя. Час подивитися, що в нього за спиною.",
-    hint: "Спальня. Чорний. Висить на стіні." }
+    text: "Ти щовечора дивишся йому в обличчя. Час подивитися, що в нього за спиною." }
 ];
 const FINAL_HINT = {
-  text: "Три з трьох! Там живе все, що «точно колись знадобиться». Одне чекає саме на сьогодні.",
-  hint: "Балкон. Коробки. Копай."
+  text: "Три з трьох! Там живе все, що «точно колись знадобиться». Одне чекає саме на сьогодні."
 };
 const FINAL_MESSAGE = "Квест Миколая виконано. Завтра він має принести ще дещо 😉";
 const WRONG = [
@@ -170,7 +164,6 @@ const WRONG = [
   "Холодно. Дуже холодно 🥶",
   "Хитрувати не вийде 🙃"
 ];
-const HINT_JOKE = ["Окей, Миколай допоможе. Але він усе бачить 👀", "Друга підказка. Хто тут детектив? 🕵️‍♀️", "Добре, ще трішки допомоги 😌", "Майже фінал, тримай 😉"];
 
 /* ====== Стан: 0 старт, 1..3 льодяники, 4 підказка до фіналу, 5 фінал ====== */
 const KEY = "mykolai-quest-stage";
@@ -220,12 +213,9 @@ function renderStep(i) {
       <button class="btn" type="submit">Перевірити</button>
     </form>
     <p class="msg" id="msg"></p>
-    <button class="ghost" id="give" type="button">Здаюсь 😩</button>
-    <div class="hint" id="hint" hidden><b>Підказка</b><span>${HINT_JOKE[i]}</span><span>${s.hint}</span></div>
   </div>`;
   const input = document.getElementById("code-" + i);
   const msg = document.getElementById("msg");
-  document.getElementById("give").onclick = e => { document.getElementById("hint").hidden = false; e.target.hidden = true; };
   document.getElementById("f").onsubmit = e => {
     e.preventDefault();
     const val = input.value.replace(/\D/g, "");
@@ -248,10 +238,7 @@ function renderFinalHint() {
     <div class="eyebrow">Фінальний рівень</div>
     <h2>${FINAL_HINT.text}</h2>
     <button class="btn wide" id="found" type="button">Знайшла! 🎁</button>
-    <button class="ghost" id="give" type="button">Здаюсь 😩</button>
-    <div class="hint" id="hint" hidden><b>Підказка</b><span>${HINT_JOKE[3]}</span><span>${FINAL_HINT.hint}</span></div>
   </div>`;
-  document.getElementById("give").onclick = e => { document.getElementById("hint").hidden = false; e.target.hidden = true; };
   document.getElementById("found").onclick = () => { stage = 5; save(); render(); };
 }
 
